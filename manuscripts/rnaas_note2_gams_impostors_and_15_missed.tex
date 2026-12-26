@@ -1,0 +1,48 @@
+\documentclass[RNAAS]{aastex631}
+
+\begin{document}
+
+\title{Spectroscopic, Eclipsing, and Optical-Blend Vetting of Live GAMS v0.0 and Gaia DR4 Compact-Object Candidates, with 15 Unclaimed Follow-Up Targets}
+
+\author[0009-0001-9422-5934]{Karan Singh}
+\affiliation{Independent Researcher}
+\email{karan@domainfa.com}
+
+\begin{abstract}
+I cross-audit the living Gaia Astrometric Multiple Systems catalog (GAMS v0.0, $N=965$), all 253,233 Gaia DR4 \texttt{AstroSpectroSB1} orbits, and recent white-dwarf plus neutron-star (WD+NS) candidates using raw AF1-AF9 astrometry, exact $\sin i$ radial-velocity (RV) simulations, Gaia variability tables, and optical FITS cutouts. Live GAMS yields 0/303 flat-RV kills, but retains 13 non-compact impostors (10 non-pulsating diluted-eclipse triple binaries and 3 strongly double-lined SB2s), 2 live RVS-glitch kills (\texttt{Gaia-BHOI-027} and \texttt{397900824164775040}), and drops \texttt{Gaia NS1} via \texttt{m1\_flag\_m}. All-sky screening finds an exact 3:1 harmonic twin of \texttt{BHOI-123} (\texttt{5952859375595362944}, $\Delta\chi^2=+432$). Finally, I identify optical/SED blend contamination in two published WD+NS candidates and report 15 isolated GAMS-missed dark-remnant targets with zero hits across five literature APIs.
+\end{abstract}
+
+\keywords{Astrometric binary stars (79) --- Neutron stars (1108) --- White dwarf stars (1799) --- Eclipsing binary stars (444) --- Catalogs (205)}
+
+\section{Introduction}
+The Gaia Astrometric Multiple Systems catalog (GAMS v0.0; \citealt{Shahaf2026}) and parallel Gaia DR4 white-dwarf compact-object searches \citep{Nelemans2026,Wilson2026} provide key target lists for dormant neutron-star and black-hole follow-up. Because GAMS computes its astrometric mass-ratio function from $(a_0/\varpi)^3 P^{-2}$ and screens primaries photometrically, two complementary failure modes occur: luminous or RV-glitched impostors can pass \texttt{q\_nss41\_orbit\_cuts=True}, while real compact remnants can be dropped via \texttt{no\_m1} or \texttt{m1\_flag\_m}. Machine-readable tables and \texttt{reproduce\_all\_findings.py} are archived on Zenodo (\texttt{doi:10.5281/zenodo.25489461}).
+
+\section{Live GAMS v0.0 RV Calibration, Impostors, and All-Sky Twins}
+I tested all live GAMS \texttt{Orbital} systems with Gaia RV time series ($N=303$ with RV scatter; 288 finite Monte Carlo realizations) via 4,000-trial eccentric phase simulations including the astrometric inclination $\sin i$. Zero flat-RV falsifications occur (0/303, plus 0/452 \texttt{AstroSpectroSB1} controls), and 202 GAMS \texttt{Orbital} targets match standalone \texttt{gaiadr4.rvs\_two\_body\_orbit} solutions with median $K_{1,\mathrm{spec}}/K_{1,\mathrm{astro}}=0.96$ (e.g., \texttt{5933731794664716928}: $13.9$ vs.\ $13.2\,\mathrm{km\,s^{-1}}$; Figure~\ref{fig:gams}A).
+
+Cross-matching live GAMS \texttt{q\_nss41=True} against \texttt{gaiadr4.vari\_eclipsing\_binary} and Gaia RVS double-lined flags yields 13 non-compact impostors: 10 non-pulsating diluted-eclipse (1.7 to 9.3\%) hierarchical triple eclipsing binaries ($P_{\mathrm{EB}}=0.32$ to $1.94\,$d; four missing from VSX, led by \texttt{2170933246035462912} at $M_{2,\min}=2.53\,M_\odot$ and \texttt{2000345769328654464} with clean $r\chi^2_{\mathrm{tr}}=0.92$) plus 3 strongly double-lined SB2s (\texttt{dl\_frac}$=45$ to $100\%$: \texttt{5877686693317092224}, \texttt{4152576249546387840}, and \texttt{3112344688094507136} at $M_{2,\min}=3.90\,M_\odot$). Four additional flags are separated as cautions: one VSX $\delta$~Sct/$\gamma$~Dor pulsator (\texttt{5709810955885090432}) and three low-fraction partial SB2s (including \texttt{5545162186300848000}, where $K_{1,\mathrm{spec}}/K_{1,\mathrm{astro}}=1.015$). Eclipse-timing or spectroscopic follow-up is still needed to strictly exclude chance background blends among the eclipsing triples.
+
+Sweeping all 253,233 Gaia DR4 \texttt{AstroSpectroSB1} orbits and \texttt{rvs\_two\_body\_orbit} matches (0/10 false alarms across six \texttt{conf=1} black holes and four consistent GAMS controls; Figure~\ref{fig:gams}B) finds 18 unique non-\texttt{BHOI} fake compact-object orbits plus leaked \texttt{Gaia-BHOI-027} \citep{Mathur2026b}. Two sit live inside GAMS \texttt{q\_nss41=True}: \texttt{BHOI-027} ($7.61\to 0.55\,M_\odot$) and \texttt{397900824164775040} ($M_{2,\min}=1.64\,M_\odot$, $e=0.954$, $R_{f_M}=10.2$ at $29.6\sigma$), where both raw CCDs ($\Delta\chi^2=+9.40$ vs.\ published, $+5.28$ matched-$P$) and standalone \texttt{rvs\_two\_body\_orbit} ($P=199.8\,$d, $e=0.716$, $M_2=0.45\,M_\odot$, 100\% leave-one-out) collapse the companion to an ordinary star. All-sky, \texttt{5952859375595362944} is an exact 3:1 harmonic twin of \texttt{BHOI-123} \citep{Mathur2026a}: its standalone $384.3\,$d RVS orbit plus outer triple acceleration beats the published $122.8\,$d orbit plus acceleration by $\Delta\chi^2=+432.0$ ($r\chi^2_{\mathrm{tr}}: 9.69\to 1.69$, $M_2: 1.52\to 0.68\,M_\odot$, 100\% leave-one-out). Seven additional astrometric CCD kills (including same-period collapse \texttt{5310139136343022336} at $\Delta\chi^2=+12.12$, outer triples \texttt{4137256646659273600} and \texttt{5833505502972173440}, and 1-yr/half-yr aliases \texttt{2078799222503912832} and \texttt{5416429337697061376}) and nine spectroscopic RV-glitch/$K_1$ collapses (including \texttt{5339382022501201664}, where 92\% of its $+18.7$ raw-CCD shift reflects a $-1.8\,$d period bias from a $902\,\mathrm{km\,s^{-1}}$ RV glitch) are tabulated in the Zenodo release.
+
+\section{WD+NS Blends, \texttt{Gaia NS1}, and 15 Follow-Up Targets}
+Direct Legacy Survey DR10 and Pan-STARRS1 FITS cutout inspection identifies optical/SED blend contamination in two published WD+NS candidates from \citet{Nelemans2026}: \texttt{904448889095016704} (id~172; bright $1\farcs41$ blend inside Gaia's window, $\Delta\chi^2_{\mathrm{WD\,vs\,WD+M}}=129.8$, ungated $r\chi^2_{\mathrm{tr}}=2.04$, supporting \citealt{Mathur2026f}; Figure~\ref{fig:gams}C) and \texttt{4480561186576873856} (id~353, also listed in \citealt{Wilson2026}; resolved $3\farcs2$ PS1 neighbor plus red SED contamination, $\Delta\chi^2=78.0$, though ungated astrometry is clean at $r\chi^2_{\mathrm{tr}}=0.83$; Figure~\ref{fig:gams}D). Conversely, live GAMS v0.0 drops \texttt{Gaia NS1} (\texttt{6328149636482597888}; Figure~\ref{fig:gams}E) in both \texttt{catalog\_default} and \texttt{catalog\_best} via \texttt{m1\_flag\_m} despite \texttt{q\_nss41=True} and matching \texttt{Orbital}+\texttt{SB1}+\texttt{RVS} orbits ($P=730\,$d, $K_1=22.0$ to $22.4\,\mathrm{km\,s^{-1}}$).
+
+Auditing unaudited GAMS \texttt{no\_m1}/\texttt{m1\_flag\_m} gaps and non-GAMS \texttt{nss\_masses} systems yields 15 isolated dark-remnant candidates with clean ungated raw-CCD orbits ($r\chi^2_{\mathrm{tr}}=0.74$ to $1.39$) and zero literature hits across HTTP-200 queries of 12 December 2026 arXiv LaTeX tarballs, Zenodo, arXiv API, CrossRef, and CfA VizieR (unauthenticated OpenAlex returned HTTP~429 and is excluded). The six Priority-A targets span $M_{2,\mathrm{gams}}=1.63$ to $2.26\,M_\odot$ ($M_{2,\mathrm{zp+0.03}}=1.70$ to $2.63\,M_\odot$), led by high-latitude \texttt{4782630836409949824} ($b=-45\fdg4$, crisp LSDR10 isolation, $P=617.5\,$d, $r\chi^2_{\mathrm{tr}}=1.14$, $M_2=1.82\,M_\odot$, $14.3\times$ twin-MS mass function; Figure~\ref{fig:gams}F) and \texttt{6122305421786750208} ($b=+26\fdg2$, $P=1302\,$d, $M_2=2.16\,M_\odot$, noting \texttt{IPD}$=0.125$, $i=23\fdg3$; Figure~\ref{fig:gams}G), alongside \texttt{4088967783900989312} ($\varpi=0.306\pm 0.032\,$mas), \texttt{6002245319058770432} (SkyMapper $2\farcs5$ seeing), \texttt{4105357963264881920} ($P=3.17\,$d $0.026\,$mag variability), and \texttt{5601159312770095360} ($b=+0\fdg1$ extinction caveat). Ground-based RVs and $<0\farcs3$ speckle/AO imaging remain necessary to exclude tight inner luminous triples.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{Fig1_RNAAS_Note2_GAMS_and_FITS.pdf}
+\caption{Live GAMS v0.0 vetting, all-sky mass collapses, and real optical FITS plates. (A) Standalone Gaia $K_{1,\mathrm{spec}}$ vs.\ astrometric $K_{1,\mathrm{astro}}$ verifying 0/303 flat-RV kills and summarizing 13 live-GAMS EB/SB2 impostors. (B) Published vs.\ refitted $M_2$ showing 0/10 control false alarms alongside \texttt{5952859375595362944}, live-GAMS \texttt{397900824164775040}, \texttt{BHOI-123} \citep{Mathur2026a}, and \texttt{BHOI-027}. (C-G) Inverted-grayscale $12''\times 12''$ FITS cutouts (solid $r=1\farcs5$, dashed $3\farcs5$) of blended WD+NS candidates \texttt{904448889095016704} \citep{Nelemans2026,Mathur2026f} and \texttt{4480561186576873856} \citep{Nelemans2026,Wilson2026}, GAMS-dropped \texttt{Gaia NS1}, and unclaimed dark-remnant targets \texttt{4782630836409949824} and \texttt{6122305421786750208}.}
+\label{fig:gams}
+\end{figure*}
+
+\begin{thebibliography}{}
+\bibitem[Mathur(2026a)]{Mathur2026a} Mathur, V.\ 2026a, Zenodo, doi:10.5281/zenodo.25165317
+\bibitem[Mathur(2026b)]{Mathur2026b} Mathur, V.\ 2026b, Zenodo, doi:10.5281/zenodo.25162517
+\bibitem[Mathur(2026f)]{Mathur2026f} Mathur, V.\ 2026f, Zenodo, doi:10.5281/zenodo.25361323
+\bibitem[Nelemans et al.(2026)]{Nelemans2026} Nelemans, G., Munday, J., Groot, P., et al.\ 2026, arXiv:2612.22381
+\bibitem[Shahaf \& El-Badry(2026)]{Shahaf2026} Shahaf, S., \& El-Badry, K.\ 2026, arXiv:2612.15890
+\bibitem[Wilson(2026)]{Wilson2026} Wilson, D.\ 2026, Zenodo, doi:10.5281/zenodo.25098869
+\end{thebibliography}
+
+\end{document}

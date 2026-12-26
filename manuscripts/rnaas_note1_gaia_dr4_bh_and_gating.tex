@@ -1,0 +1,58 @@
+\documentclass[RNAAS]{aastex631}
+
+\begin{document}
+
+\title{Raw-CCD and Photometric Vetting of Gaia DR4 Black-Hole Candidates: Four Unflagged Refutations, an Ecliptic-Pole Degeneracy, a Section 2.3 Archive Leak, and an Involuntary Gating Bias}
+
+\author[0009-0001-9422-5934]{Karan Singh}
+\affiliation{Independent Researcher}
+\email{karan@domainfa.com}
+
+\begin{abstract}
+I audit 99 of the 126 orbits in ESA's Gaia DR4 black-hole catalog (\texttt{gaiadr4.bh\_two\_body\_orbit}): all 26 \texttt{conf=1}, all 29 \texttt{conf=2}, and 44 \texttt{conf=3} systems using raw AF1-AF9 \texttt{EPOCH\_ASTROMETRY} and \texttt{EPOCH\_PHOTOMETRY}. Calibrating on \texttt{conf=1} yields 0/26 false refutations. Beyond recent Zenodo refutations of \texttt{BHOI-123}, \texttt{027}, \texttt{075}, \texttt{085}, and \texttt{072}, I report four unflagged \texttt{conf=2} refutations (\texttt{BHOI-065}, \texttt{108}, \texttt{107}, \texttt{098}), a 49.5\% periastron gap on \texttt{BHOI-126}, a 91.4\%-collinear brown-dwarf degeneracy near the South Ecliptic Pole on \texttt{BHOI-099}, and a verbatim Section~2.3 archive leak on \texttt{BHOI-027}. Across 78,982 raw CCDs, I further identify a systematic $-4.3$ to $-13.2\,$mas along-scan offset on involuntarily gated faint 1D-window CCDs (\texttt{g\_class >= 2}, \texttt{gates > 0}; 38.3\% accepted by AGIS) plus bright-star under-gating explaining \texttt{Gaia-BH26} and \texttt{OS Vel}.
+\end{abstract}
+
+\keywords{Astrometric binary stars (79) --- Black holes (162) --- Gaia (2360) --- Astronomical instrumentation (799)}
+
+\section{Introduction}
+Gaia Data Release 4 (DR4) published 126 black-hole binary entries in \texttt{gaiadr4.bh\_two\_body\_orbit} \citep{GaiaDR4BH2026}, together with raw per-CCD \texttt{EPOCH\_ASTROMETRY} and \texttt{EPOCH\_PHOTOMETRY}. Independent early vetting notes on Zenodo have already refuted \texttt{Gaia-BHOI-123}, \texttt{BHOI-027}, and \texttt{BHOI-075} \citep{Mathur2026a,Mathur2026b,Mathur2026c,Fung2026} as well as dusty evolved binaries \texttt{BHOI-085} and \texttt{BHOI-072} \citep{Elghamry2026}. Here I present a uniform raw-CCD and photometric audit of all 26 \texttt{conf=1}, all 29 \texttt{conf=2}, and 44 \texttt{conf=3} (\texttt{"bad bootstrap"} and \texttt{"no astrometric signal"}) rows, reporting four additional unflagged \texttt{conf=2} refutations, a South Ecliptic Pole degeneracy missed in prior notes, an archive inconsistency in \citet{GaiaDR4BH2026}, and an uncataloged Gaia DR4 gating offset. Catalogs and a 3-second verification script (\texttt{reproduce\_all\_findings.py}) are archived on Zenodo (\texttt{doi:10.5281/zenodo.25489461}).
+
+\section{Calibration and Unflagged \texttt{conf=2} Findings}
+I fit linearized five-parameter plus Thiele-Innes models directly to raw AF1-AF9 centroids (\texttt{centroid\_pos\_al}), measuring transit-level ANOVA reduced $\chi^2$ ($r\chi^2_{\mathrm{tr}}$), blind alias scans, and phase-folded \texttt{EPOCH\_PHOTOMETRY}. All 26 \texttt{conf=1} black holes pass with zero false refutations, and all 11 \texttt{conf=1} systems with spectroscopic orbits satisfy $\rho_K = K_{1,\mathrm{spec}}/K_{1,\mathrm{astro}} \in [0.918, 1.245]$ (Figure~\ref{fig:bhoi}D; zero-point-corrected parallax).
+
+In \texttt{conf=2}, I independently reproduce \citet{Mathur2026a,Mathur2026b,Mathur2026c} and \citet{Elghamry2026} on \texttt{BHOI-123} ($\Delta\chi^2=+1524$, $P=369.6\,$d, $M_2=0.68\,M_\odot$), \texttt{BHOI-075} ($\rho_K=1.55$, \texttt{fluxratio}$=0.308$), \texttt{BHOI-085} (FY~Car; $0.513\,$mag orbital dust envelope, $0.851\,$mag total $p_{95}-p_5$, $W1-W3=3.65$), and \texttt{BHOI-072} ($W1-W3=3.46$, \texttt{IPD}$=0.207$). On \texttt{Gaia-BHOI-027} (\texttt{1375023957225438976}), beyond the invalid RVS velocities shown by \citet{Mathur2026b}, I document a verbatim archive leak: Section~2.3 of \citet{GaiaDR4BH2026} states that both $e > 0.98$ \texttt{AstroSpectroSB1} rows were rejected as unreliable, leaving 9 \texttt{conf=2} combined orbits, yet the published table holds 10 because \texttt{BHOI-027} ($e=0.9895$, above \texttt{conf=3} \texttt{BHOI-078} at $e=0.9868$) remained at \texttt{conf=2} and live in GAMS v0.0 ($M_{2,\min}=7.61\,M_\odot$; \citealt{Shahaf2026}). Raw AGIS CCDs prefer $e=0.731$ ($M_2=0.55\,M_\odot$) over $e=0.990$ by $\Delta\chi^2=+7.13$ with free period ($417.7$ to $420.9\,$d; $+2.01$ at fixed $P_{\mathrm{pub}}$), with $\rho_K=0.726$ and \texttt{fluxratio}$=-0.232$ (Figure~\ref{fig:bhoi}A).
+
+Four additional \texttt{conf=2} systems are newly refuted here:
+\begin{enumerate}
+\item \textbf{\texttt{Gaia-BHOI-065} (\texttt{2922533968571295488}):} Raw $G$-band photometry shows a $0.0264\,$mag conjunction-locked ellipsoidal curve at $P/2=21.24\,$d (LS power 0.81; Figure~\ref{fig:bhoi}B1), 170 to $680\times$ above a B-star's tidal limit, alongside RVS $T_{\mathrm{eff}}=5500\,$K vs.\ $13.7\,$kK: an HR~6819-type stripped-giant impostor.
+\item \textbf{\texttt{Gaia-BHOI-108} (\texttt{5864966688135985920}):} Raw $G$-band photometry shows a $0.1876\,$mag Roche-lobe-filling ellipsoidal curve at $P/2=13.52\,$d (LS power 0.95; Figure~\ref{fig:bhoi}B2) with no X-ray detection, favoring a stripped giant plus Be companion ($M_1 \le 1.25\,M_\odot$ conditional on $R_1=18.5\,R_\odot$).
+\item \textbf{\texttt{Gaia-BHOI-107} (\texttt{5858879379518839168}) and \texttt{Gaia-BHOI-098} (\texttt{5350445548988371456}):} \texttt{BHOI-107} is a 23.1\% double-lined SB2 with composite $T_{\mathrm{eff}}=11.1/6.3\,$kK (raw-parallax $\rho_K=1.23$, ZP-corrected $1.61$); \texttt{BHOI-098} is V0426~Car, a known H-deficient $\upsilon$~Sgr stripped He supergiant (88.9\% emission).
+\end{enumerate}
+
+Among remaining \texttt{conf=2} rows, \texttt{BHOI-126} (\texttt{4050270953275933440}, $P=183.71\,$d) suffers a 49.50\% seasonal blind gap (0/62 transits across periastron; Figure~\ref{fig:bhoi}C) plus 31 DR4 neighbors within $4\farcs2$, leaving its $+73\,\mathrm{km\,s^{-1}}$ peak extrapolated; \texttt{BHOI-046} fails blind CCD bootstrap ($L_{15}=0.20$); and \texttt{BHOI-043}, \texttt{074}, \texttt{110}, and \texttt{111} show luminous/X-ray blending. Twelve massive-star orbits retain their $M_2 \le 2M_1$ caveat. On the cleanest \texttt{conf=2} survivor, \texttt{Gaia-BHOI-099} (\texttt{5476577876477650944}, M4V at $213\,$pc, $r\chi^2_{\mathrm{tr}}=0.803$), \citet{Mathur2026d} reported no period alias. However, \texttt{BHOI-099} sits $2\fdg50$ from the South Ecliptic Pole ($b_{\mathrm{ecl}}=-87\fdg50$), where steady scan-angle rotation makes its $101.28\,$d orbit $R^2=91.4\%$ collinear with an ordinary $P=1668.25\,$d, $M_2=0.0625\,M_\odot$ ($65\,M_{\mathrm{Jup}}$) brown dwarf ($r\chi^2_{\mathrm{tr}}=1.000$, trailing by only $\Delta\chi^2=+11.07$). Two radial velocities 50\,d apart ($K_1\approx 36$ vs.\ $0.8\,\mathrm{km\,s^{-1}}$) decisively separate them. Zero of the 44 audited \texttt{conf=3} systems are rescued; closest near-miss \texttt{BHOI-055} ($L_{15}=0.955$) is disqualified by $0.683\,$mag RP scan-angle spikes and noisy RVs ($1791\,\mathrm{km\,s^{-1}}$ range).
+
+\section{Uncataloged Gaia DR4 Involuntary Gating Bias}
+Auditing 78,982 finite AF1-AF9 CCDs across 107 binaries uncovers an instrumental effect absent from ESA's Gaia DR4 Known Issues page (checked 2026 December 21). Ungated faint CCDs with \texttt{ccd\_proc\_flags=528} (\texttt{g\_class >= 2}, \texttt{gates = 0}, $N=431$) have zero bias (median $-0.046\,$mas). In contrast, involuntarily gated faint 1D-window CCDs (\texttt{g\_class >= 2} and \texttt{gates > 0}, $N=128$ across 18 targets) show a systematic negative along-scan offset across all processing flags (\texttt{528}, \texttt{8720}, \texttt{8192}, and \texttt{0}), with 96 to 97\% shifted by $>2\,$mas and a non-monotonic curve peaking at Gate~9 ($-13.15\,$mas; Figure~\ref{fig:bhoi}E).
+
+Exactly 49/128 (38.3\%) of these shifted CCDs across 11 targets were accepted by AGIS (\texttt{used\_by\_agis\_al=True}), inflating official AGIS $r\chi^2_{\mathrm{tr}}$ even on \texttt{conf=1} \texttt{Gaia-BH26} (\texttt{6905816175086865792}: $102.6\to 1.19$ after removing 7 gated CCDs and 2 cosmic rays; Figure~\ref{fig:bhoi}F; cf.\ \citealt{Mathur2026e}) and \texttt{flag=0} star \texttt{4323034086964230272} ($2.10\to 0.96$). A matching bright-star under-gating anomaly (\texttt{g\_class = 0}, \texttt{gate >= modal\_gate + 2}) inflated AGIS on \texttt{951794272105247232} ($G=6.25$: $112.1\to 1.42$ to $1.70$) and \texttt{Gaia-BHOI-104} (OS~Vel, $G=7.35$, modal gate~4): masking 40 gate 7-11 CCDs drops OS~Vel's AGIS $r\chi^2_{\mathrm{tr}}$ from $33.92$ to $1.798$ and restores bootstrap $L_{15}=1.00$, verifying ESA's orbit despite its $1\farcs91$ co-moving neighbor. Masking both gating modes is necessary before flagging any DR4 orbit as astrometrically broken (as tested on genuine ungated failure \texttt{280724014566945536}, which stays at $r\chi^2_{\mathrm{tr}}=5.46$ to $5.67$).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{Fig1_RNAAS_Note1_BHOI_and_Gating.pdf}
+\caption{Gaia DR4 black-hole and gating audit. (A) Raw AGIS $\chi^2_{\mathrm{CCD}}(e)$ and implied $M_2$ for leaked \texttt{conf=2} \texttt{Gaia-BHOI-027}. (B) Phase-folded raw Gaia $G$ ellipsoidal light curves for unflagged stripped-giant impostors \texttt{BHOI-065} and \texttt{BHOI-108}. (C) 49.5\% periastron transit gap on \texttt{BHOI-126}. (D) Internal $\rho_K$ calibration showing 11/11 \texttt{conf=1} black holes in $[0.92,1.25]$ vs.\ six \texttt{conf=2} outliers, plus the \texttt{BHOI-099} SEP brown-dwarf degeneracy. (E) Non-monotonic negative AL shift across faint 1D-window gates 7-12 vs.\ flat ungated controls. (F) Gate-clean $r\chi^2_{\mathrm{tr}}$ remediation separating official AGIS poisoning (\texttt{Gaia-BH26}, \texttt{OS Vel}, \texttt{951794..}) from unmasked all-CCD blowups and genuine failure \texttt{280724..}.}
+\label{fig:bhoi}
+\end{figure*}
+
+\begin{thebibliography}{}
+\bibitem[Elghamry \& Baslak(2026)]{Elghamry2026} Elghamry, F., \& Baslak, M.~E.\ 2026, Zenodo, doi:10.5281/zenodo.25426960
+\bibitem[Fung(2026)]{Fung2026} Fung, W.~C.~W.\ 2026, Zenodo, doi:10.5281/zenodo.25455031
+\bibitem[Gaia Collaboration et al.(2026)]{GaiaDR4BH2026} Gaia Collaboration, Mazeh, T., et al.\ 2026, arXiv:2612.04279
+\bibitem[Mathur(2026a)]{Mathur2026a} Mathur, V.\ 2026a, Zenodo, doi:10.5281/zenodo.25165317
+\bibitem[Mathur(2026b)]{Mathur2026b} Mathur, V.\ 2026b, Zenodo, doi:10.5281/zenodo.25162517
+\bibitem[Mathur(2026c)]{Mathur2026c} Mathur, V.\ 2026c, Zenodo, doi:10.5281/zenodo.25163236
+\bibitem[Mathur(2026d)]{Mathur2026d} Mathur, V.\ 2026d, Zenodo, doi:10.5281/zenodo.25362189
+\bibitem[Mathur(2026e)]{Mathur2026e} Mathur, V.\ 2026e, Zenodo, doi:10.5281/zenodo.25361956
+\bibitem[Shahaf \& El-Badry(2026)]{Shahaf2026} Shahaf, S., \& El-Badry, K.\ 2026, arXiv:2612.15890
+\end{thebibliography}
+
+\end{document}

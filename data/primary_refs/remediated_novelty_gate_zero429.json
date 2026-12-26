@@ -1,0 +1,253 @@
+{
+  "date_utc": "2026-12-21",
+  "elapsed_s": 40.1,
+  "n_targets": 15,
+  "all_arxiv_api_http_200": true,
+  "all_crossref_http_200": true,
+  "all_vizier_http_200": true,
+  "openalex_unauth_probe_http": 429,
+  "openalex_note": "Unauthenticated OpenAlex returned HTTP 429/401 \u2014 NOT claimed as a zero-hit check; replaced by HTTP-200 arXiv API, CrossRef API, 12 Dec-2026 arXiv LaTeX tarballs, Zenodo REST API, and CfA VizieR.",
+  "total_literature_hits_across_all_http200_oracles": 0,
+  "targets": [
+    {
+      "group": "W2_TIER1",
+      "source_id": 4782630836409949824,
+      "ra": 63.531832,
+      "dec": -49.767918,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W2_TIER1",
+      "source_id": 6122305421786750208,
+      "ra": 211.356292,
+      "dec": -34.269312,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W2_TIER1",
+      "source_id": 4088967783900989312,
+      "ra": 287.806636,
+      "dec": -15.342068,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W2_TIER1",
+      "source_id": 6002245319058770432,
+      "ra": 231.870208,
+      "dec": -42.852142,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W2_TIER1",
+      "source_id": 5601159312770095360,
+      "ra": 118.365886,
+      "dec": -27.355213,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W2_TIER1",
+      "source_id": 4105357963264881920,
+      "ra": 280.997051,
+      "dec": -13.327452,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W2_TIER2",
+      "source_id": 1189013596560100224,
+      "ra": 236.594245,
+      "dec": 10.292821,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W2_TIER2",
+      "source_id": 2037637286729775104,
+      "ra": 286.395556,
+      "dec": 28.420047,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W2_TIER2",
+      "source_id": 2104775798879083392,
+      "ra": 282.774069,
+      "dec": 42.58046,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W2_TIER2",
+      "source_id": 1769074489234878976,
+      "ra": 327.040408,
+      "dec": 14.062163,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W1_SURVIVOR",
+      "source_id": 312367065858785024,
+      "ra": 12.31761715295093,
+      "dec": 30.38384736420652,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W1_SURVIVOR",
+      "source_id": 1805984927091644672,
+      "ra": 301.22229397004804,
+      "dec": 12.523780188547432,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W1_SURVIVOR",
+      "source_id": 5851320477551526784,
+      "ra": 204.0143311194201,
+      "dec": -67.62397772163101,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W1_SURVIVOR",
+      "source_id": 6866819590026820736,
+      "ra": 302.0061476194067,
+      "dec": -18.815258020833195,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    },
+    {
+      "group": "W1_SURVIVOR",
+      "source_id": 5311042724422531200,
+      "ra": 137.67982371010123,
+      "dec": -54.51777287216235,
+      "arxiv_12_dec26_tarballs_hits": [],
+      "zenodo_api_hits": [],
+      "arxiv_api_http": 200,
+      "arxiv_api_hits": [],
+      "crossref_http": 200,
+      "crossref_hits": [],
+      "vizier_http": [
+        200
+      ],
+      "vizier_hits_vsx_sb9_dr3nss": {}
+    }
+  ]
+}

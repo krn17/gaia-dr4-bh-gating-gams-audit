@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use these catalogs, findings, or verification scripts, please cite this release."
+title: "Raw-CCD, Photometric, and Multi-Archive Vetting of Gaia DR4 Black-Hole Candidates, Involuntary Gating Artifacts, and Live GAMS v0.0"
+version: 1.0.0
+date-released: 2026-12-21
+doi: "10.5281/zenodo.25489461"
+authors:
+  - family-names: "Singh"
+    given-names: "Karan"
+    affiliation: "Independent Researcher"
+    email: "karan@domainfa.com"
+    orcid: "https://orcid.org/0009-0001-9422-5934"
+keywords:
+  - Gaia DR4
+  - astrometric binaries
+  - black holes
+  - neutron stars
+  - GAMS
+  - TDI gating
+license: MIT
+repository-code: "https://github.com/krn17/gaia-dr4-bh-gating-gams-audit"
+url: "https://doi.org/10.5281/zenodo.25489461"
